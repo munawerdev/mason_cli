@@ -73,8 +73,8 @@ Future<void> run(HookContext context) async {
     // 'in_app_update',
     // 'in_app_review',
     // 'url_launcher',
-    'material_ui',
-    'cupertino_ui',
+    // 'material_ui',
+    // 'cupertino_ui',
     'go_router'
   ];
 

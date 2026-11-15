@@ -2,6 +2,12 @@
 
 All notable changes to this brick will be documented in this file.
 
+## [Unreleased]
+
+### Documentation
+- Updated the README with the actual generated files, variables, and scaffold requirements.
+- Clarified that the post-generation hook registers routes and dependency injection when the scaffold files are available.
+
 ## [0.1.0+1] - 2025-01-XX
 
 ### Added

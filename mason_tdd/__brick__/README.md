@@ -1,57 +1,31 @@
-# 🚀 Flutter Architecture
+# Flutter app scaffold
 
-A **Mason CLI brick** for generating Flutter projects with **Clean Architecture**. Built for scalability and production-ready applications.
+This project was generated with the `mason_tdd` brick. It provides a starting structure for a Flutter app with Bloc/Cubit, GetIt dependency injection, GoRouter navigation, networking, and shared UI utilities.
 
-## 📋 Version Information
+## Generated with
 
-- **Flutter**: {{flutter_version}}
-- **Dart**: {{dart_version}}
-- **Java**: {{java_version}}
+- Flutter: {{flutter_version}}
+- Dart: {{dart_version}}
+- Java: {{java_version}}
 
-## 🎯 Key Features
+## Project structure
 
-- ✅ **Clean Architecture** with Domain-Driven Design
-- ✅ **State Management** with Flutter Cubit
-- ✅ **Dependency Injection** with GetIt
-- ✅ **Network Layer** with Dio interceptors
-- ✅ **Local Storage** with SharedPreferences
-- ✅ **Responsive Design** with ScreenUtil
-- ✅ **UI Components** library
-- ✅ **Navigation** with custom transitions
-
-## 📁 Structure
-
-```
+```text
 lib/
-├── 📂 config/                    # Global configuration
-│   ├── 📂 navigation/           # Navigation setup and routing
-│   ├── 📂 response/             # API response handling
-│   └── 📂 theme/                # App theming
-├── 📂 core/                     # Core utilities and services
-│   ├── 📂 constants/            # Global constants
-│   ├── 📂 services/             # Core services
-│   ├── 📂 show/                 # Error handling and notifications
-│   ├── 📂 utils/                # Utility functions
-│   └── 📂 widgets/              # Reusable widgets library
-├── 📂 data/                     # Data layer (Repository Pattern)
-│   ├── 📂 datasources/          # Data sources (Remote/Local)
-│   ├── 📂 models/               # Data models
-│   └── 📂 repositories/         # Repository implementations
-├── 📂 domain/                   # Business logic layer
-│   ├── 📂 failures/             # Error handling
-│   ├── 📂 repositories/         # Repository interfaces
-│   └── 📂 usecases/             # Business use cases
-├── 📂 features/                 # Feature modules
-│   ├── 📂 auth/                 # Authentication feature
-│   └── 📂 {{folder_name}}/      # Main feature
-├── injection_container.dart     # Dependency injection setup
-└── {{main}}                     # Main application entry point
+├── config/       # Navigation, API responses, and theme
+├── core/         # Shared widgets, services, constants, and utilities
+├── data/         # Models, data sources, and repository implementations
+├── domain/       # Repository interfaces, use cases, and failures
+├── features/     # App features, including auth and splash
+├── injection_container.dart
+└── main.dart
 ```
 
-## 🤝 Contributing
+## Next steps
 
-1. Fork the repository (`https://github.com/munawerdev/mason_cli`)
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+1. Review the generated code and update the app configuration for your project.
+2. Set the API base URL in `.env` and implement the endpoints you need.
+3. Run the app with `flutter run`.
+4. Generate additional feature modules with the `mason_tdd_folder` brick.
+
+The feature brick can update the scaffold's GoRouter routes and GetIt setup when run from the project root.

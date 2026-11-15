@@ -1,89 +1,56 @@
-# 🧱 Mason CLI - Flutter Code Generation
+# Mason Flutter Bricks
 
-[![Powered by Mason](https://img.shields.io/endpoint?url=https%3A%2F%2Ftinyurl.com%2Fmason-badge)](https://github.com/felangel/mason)
-[![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+This repository contains two Mason bricks for Flutter projects:
 
-A collection of **Mason bricks** for Flutter development with **TDD (Test-Driven Development)** support following Clean Architecture principles.
+- [`mason_tdd`](mason_tdd/README.md) creates a Flutter app scaffold with Clean Architecture layers, navigation, dependency injection, and shared services.
+- [`mason_tdd_folder`](mason_tdd_folder/README.md) creates a feature module for use with the scaffold.
 
-## 📦 Available Bricks
+## Requirements
 
-| Brick | Description | Install |
-|-------|-------------|---------|
-| **[mason_tdd](https://brickhub.dev/bricks/mason_tdd/)** | Complete Flutter architecture with Clean Architecture, Bloc, Dependency Injection, and Authentication | `mason add --global mason_tdd` |
-| **[mason_tdd_folder](https://brickhub.dev/bricks/mason_tdd_folder/)** | Feature folder generator with Cubit/Bloc setup | `mason add --global mason_tdd_folder` |
+- Flutter SDK
+- Dart SDK
+- Mason CLI
 
-## 🚀 Quick Start
+Install Mason if needed:
 
-### Install Mason CLI
-
-```bash
+```sh
 dart pub global activate mason_cli
 ```
 
-### Add Bricks
+## Install the bricks
 
-```bash
-# Add from BrickHub (Recommended)
+From BrickHub:
+
+```sh
 mason add --global mason_tdd
 mason add --global mason_tdd_folder
+```
 
-# Or from Local Path (if you cloned this repository)
+Or, from a clone of this repository:
+
+```sh
 mason add --global mason_tdd --path ./mason_tdd
 mason add --global mason_tdd_folder --path ./mason_tdd_folder
 ```
 
-### Generate Code
+## Generate
 
-```bash
-# Complete TDD setup
+Run the app brick in the directory of an existing Flutter project:
+
+```sh
 mason make mason_tdd
-
-# Generate feature folder
-mason make mason_tdd_folder --name test
 ```
 
-## ✨ Features
+Then, from that project, generate a feature:
 
-- ✅ **Clean Architecture** with Domain-Driven Design
-- ✅ **State Management** with Flutter Bloc/Cubit
-- ✅ **Dependency Injection** with GetIt
-- ✅ **Network Layer** with Dio interceptors
-- ✅ **Authentication System** with secure storage
-- ✅ **Theming** and UI components library
-- ✅ **Responsive Design** with flutter_screenutil
-- ✅ **TDD Support** with built-in test structure
-
-## 📚 Documentation
-
-- **mason_tdd**: [View on BrickHub](https://brickhub.dev/bricks/mason_tdd/)
-- **mason_tdd_folder**: [View on BrickHub](https://brickhub.dev/bricks/mason_tdd_folder/)
-- **mason_tdd README**: [Full Documentation](./mason_tdd/README.md)
-
-## 🔧 Management Commands
-
-```bash
-# List all global bricks
-mason list --global
-
-# Remove a brick
-mason remove -g mason_tdd
-
-# Upgrade all bricks
-mason upgrade --global
+```sh
+mason make mason_tdd_folder --name userProfile --dio get
 ```
 
-## 🤝 Contributing
+The `dio` option can be `get`, `post`, or `none`. The folder brick adds the generated feature to the scaffold's navigation and dependency injection setup when those files are present.
 
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open Pull Request
+See each brick's README for its variables and generated files.
 
-## 📄 License
+## License
 
-MIT License - see [LICENSE](./LICENSE) for details.
-
----
-
-**Powered by [Mason](https://github.com/felangel/mason) 🧱**
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
