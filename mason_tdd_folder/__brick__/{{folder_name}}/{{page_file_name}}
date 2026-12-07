@@ -22,6 +22,14 @@ class _{{class_name}}State extends State<{{class_name}}Page> {
 {{class_name}}Cubit get cubit => widget.cubit;
 
   @override
+  void initState() {
+    super.initState();
+    {{#isGet}}
+    cubit.{{folder_name_camelCase}}();
+    {{/isGet}}
+  }
+
+  @override
   void dispose() {
     cubit.close();
     super.dispose();
