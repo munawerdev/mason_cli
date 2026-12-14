@@ -94,6 +94,7 @@ import 'features/${originalName.snakeCase}/${originalName.snakeCase}_initial_par
       ${isGet ? ', getIt()' : ''}
       ${isPost ? ', getIt(), getIt()' : ''}
       )
+      ${isGet ? '..${originalName.camelCase}()' : ''}
       );
 ''';
   appendAtEndOfProvidersList(providerStatement);

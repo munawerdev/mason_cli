@@ -100,5 +100,8 @@ Future<void> init() async {
        , getIt()
       {{/isPost}}
       )
+      {{#isGet}}
+      ..{{folder_name_camelCase}}()
+      {{/isGet}}
       );
 }
