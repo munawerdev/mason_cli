@@ -5,12 +5,12 @@
 // import 'package:flutter_bloc/flutter_bloc.dart';
 
 // import '/core/constants/global.dart';
-// import '/core/show/show.dart';
+// import '/core/feedback/app_feedback.dart';
 // import '/domain/failures/network/network_failure.dart';
 
 // class InternetConnectivityCheckerDataSources extends Cubit<bool> {
 //   final Connectivity _connectivity;
-//   final Show _show;
+//   final AppFeedback _feedback;
 
 //   late final StreamSubscription<List<ConnectivityResult>> _subscription;
 
@@ -18,7 +18,7 @@
 //     : super(false) {
 //     _subscription = _connectivity.onConnectivityChanged.listen(
 //       (event) => event.first == ConnectivityResult.none
-//           ? _show.showNetworkErrorSnackBar(
+//           ? _feedback.showNetworkErrorSnackBar(
 //               GlobalConstants.navigatorKey.currentContext!,
 //               NetworkFailure(error: 'No Internet Connection'),
 //             )

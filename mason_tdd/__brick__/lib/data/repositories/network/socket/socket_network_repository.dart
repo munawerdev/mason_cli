@@ -1,8 +1,8 @@
 // // ignore_for_file: avoid_print
 // import 'package:socket_io_client/socket_io_client.dart' as io;
 
-// import '/core/utils/app_url.dart';
-// import '/core/widgets/app_print.dart';
+// import '/config/network/app_url.dart';
+// import '/core/logging/app_print.dart';
 // import '/domain/repositories/network/socket_network_base_api_service.dart';
 
 // class SocketNetworkRepository implements SocketNetworkBaseApiService {

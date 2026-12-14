@@ -4,7 +4,7 @@ import '/domain/repositories/network/network_base_api_service.dart';
 import '/domain/usecases/local/check_for_existing_user_use_case.dart';
 import 'config/navigation/app_navigator.dart';
 // import 'package:connectivity_plus/connectivity_plus.dart';
-import 'core/show/show.dart';
+import 'core/feedback/app_feedback.dart';
 import 'data/datasources/theme/theme_data_source.dart';
 // import '/data/datasources/internet_connectivity/internet_connectivity_checker_data_sources.dart';
 
@@ -61,7 +61,7 @@ Future<void> init() async {
   getIt.registerSingleton<GetThemeUseCase>(GetThemeUseCase(getIt(), getIt()));
   getIt.registerSingleton<UpdateThemeUseCase>(UpdateThemeUseCase(getIt(), getIt()));
   //  getIt.registerSingleton<Connectivity>(Connectivity());
-  getIt.registerSingleton<Show>(Show());
+  getIt.registerSingleton<AppFeedback>(AppFeedback());
 
   // getIt.registerSingleton<InternetConnectivityCheckerDataSources>(
   //     InternetConnectivityCheckerDataSources(getIt(), getIt()));

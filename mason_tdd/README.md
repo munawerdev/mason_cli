@@ -53,8 +53,8 @@ After generation, the hook adds the required packages, runs `flutter pub get`, c
 
 The scaffold organizes code under `lib/`:
 
-- `config/` — navigation, API response types, and theme
-- `core/` — shared widgets, utilities, constants, and services
+- `config/` — navigation, API endpoint/response types, and theme
+- `core/` — shared widgets, feedback, navigation helpers, services, extensions, and utilities
 - `data/` — models, data sources, and repository implementations
 - `domain/` — repository interfaces, use cases, and failures
 - `features/` — starter feature modules such as authentication and splash

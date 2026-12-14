@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '/core/utils/extensions.dart';
+import '/core/extensions/build_context_extensions.dart';
 import '/domain/failures/network/network_failure.dart';
 
 /// Helper class for displaying errors in UI with type-specific styling

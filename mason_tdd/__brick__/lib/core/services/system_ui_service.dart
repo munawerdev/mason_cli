@@ -2,9 +2,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Centralized system UI overlay styles for managing status bar and navigation bar appearance
-class AppSystemUI {
+class AppSystemUiService {
   // Private constructor to prevent instantiation
-  AppSystemUI._();
+  AppSystemUiService._();
 
   /// Light theme system UI overlay - dark icons on light background
   static const SystemUiOverlayStyle light = SystemUiOverlayStyle(

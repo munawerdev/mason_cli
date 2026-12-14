@@ -3,7 +3,7 @@ import '{{cubit_file_name}}';
 {{#isGet}}
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '{{state_file_name}}';
-import '/core/constants/status_switcher.dart';
+import '/core/widgets/status_switcher.dart';
 {{/isGet}}
 class {{class_name}}Page extends StatefulWidget {
 final {{class_name}}Cubit cubit;

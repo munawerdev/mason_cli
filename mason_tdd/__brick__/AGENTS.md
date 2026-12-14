@@ -6,8 +6,8 @@ This file is part of the `mason_tdd` scaffold and is copied into the generated p
 
 ```text
 lib/
-├── config/       app setup: GoRouter, route constants, theme, API response state
-├── core/         shared widgets, services, utilities, constants, and UI helpers
+├── config/       app setup: navigation, API endpoints/responses, and theme
+├── core/         shared UI, feedback, services, and utilities
 ├── data/         models, data sources, and concrete repository implementations
 ├── domain/       repository contracts, use cases, and typed failures
 ├── features/     vertical UI and state modules, grouped by feature
@@ -15,7 +15,15 @@ lib/
 └── main.dart     application entry point
 ```
 
-Use the layer that matches the responsibility. Keep feature-specific behavior in `lib/features/<feature>/`; put reusable behavior in `lib/core/`. Keep app-wide navigation and theme setup in `lib/config/`.
+Use the layer that matches the responsibility:
+
+- `lib/config/` owns app-wide setup: routes, the GoRouter and its observer belong in `navigation/`; API base URLs and endpoints belong in `network/`; response/loading state types belong in `response/`; and themes and design tokens belong in `theme/`.
+- `lib/core/` owns reusable, cross-feature code. Put common presentation components in `widgets/` (image widgets in `widgets/image/`), snackbars and user feedback in `feedback/`, platform/app integrations in `services/`, reusable pagination state logic in `pagination/`, and code in the appropriately named `constants/`, `extensions/`, `logging/`, and `utils/` folders. Keep widgets and services out of `constants/`.
+- `lib/features/<feature>/` owns behavior and UI specific to one user flow. Keep that feature's page, Cubit, state, initial parameters, and navigator together.
+- `lib/data/` owns models, data sources, and concrete repository implementations. `lib/domain/` owns repository contracts, use cases, and typed failures.
+- `lib/injection_container.dart` is the composition root. Register implementations against contracts there and keep Cubit factory arguments in sync with Cubit constructors.
+
+Promote code to `core/` when it is genuinely reused across features. Keep feature-specific behavior in its feature and app setup in `config/`.
 
 The intended dependency direction is presentation and feature code toward domain contracts, with data implementations behind those contracts. `lib/injection_container.dart` wires implementations to abstractions. The scaffold's examples are not perfectly uniform: some Cubits call a domain repository contract directly, while login also uses domain use cases. Follow the closest existing flow and avoid broad architectural rewrites for a small feature change. Put reusable business operations in a use case when that improves separation or reuse.
 
@@ -34,7 +42,7 @@ Pages receive their Cubit, and the current pages close it in `dispose`. Cubits a
 For a feature that needs a network request, follow the existing pattern:
 
 1. Add or update its response/request model under `lib/data/models/` and keep JSON conversion with that model.
-2. Add the endpoint to `lib/core/utils/app_url.dart`.
+2. Add the endpoint to `lib/config/network/app_url.dart`.
 3. Call the appropriate `NetworkBaseApiService` method from the Cubit or a domain use case. It returns `Either<NetworkFailure, T>`; handle both branches and update loading/error/success state.
 4. Use `ApiResponse<T>` for flows that follow the scaffold's GET response pattern. Keep request payloads, returned model types, and state types consistent.
 
@@ -44,8 +52,8 @@ Keep API and storage interfaces under `lib/domain/repositories/`; their implemen
 
 - Register shared services, repository implementations, use cases, feature navigators, and Cubit factories in `lib/injection_container.dart`. Keep constructor arguments and registrations in sync.
 - Add route paths to `lib/config/navigation/app_routes.dart`, GoRouter entries to `lib/config/navigation/app_router.dart`, and navigation methods to the feature navigator. Router builders obtain the Cubit from GetIt and pass the route's initial params.
-- Keep theme changes in `lib/config/theme/`; response/loading presentation conventions in `lib/config/response/`; reusable UI feedback in `lib/core/show/`.
-- Keep shared logging in `lib/core/widgets/app_print.dart`. Do not add direct application `print` calls.
+- Keep theme changes in `lib/config/theme/`; response/loading presentation conventions in `lib/config/response/`; reusable UI feedback in `lib/core/feedback/`; shared UI components in `lib/core/widgets/`; navigation observers in `lib/config/navigation/`.
+- Keep shared logging in `lib/core/logging/app_print.dart`. Do not add direct application `print` calls.
 - If a change adds a package, declare it in the generated app's `pubspec.yaml`.
 
 ## Working conventions

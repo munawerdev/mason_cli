@@ -5,7 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 
-import '/core/utils/app_url.dart';
+import '/config/network/app_url.dart';
 import '/data/datasources/user/user_data_sources.dart';
 import '/data/models/user/user_info_store_model.dart';
 import '/domain/repositories/local/local_storage_base_api_service.dart';

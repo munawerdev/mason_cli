@@ -214,7 +214,7 @@ import 'features/${originalName.snakeCase}/${originalName.snakeCase}_initial_par
   // moveFileToDirectory(testSource8, testDestinationDirectory8);
 
   void appUrl(String content) {
-    File file = File('lib/core/utils/app_url.dart');
+    File file = File('lib/config/network/app_url.dart');
     if (!file.existsSync()) {
       context.logger.warn('⚠️  app_url.dart not found. Skipping URL setup.');
       return;

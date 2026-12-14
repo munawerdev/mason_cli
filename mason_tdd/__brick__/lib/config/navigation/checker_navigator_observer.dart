@@ -4,7 +4,11 @@ import '/core/constants/global.dart';
 
 class CheckerNavigatorObserver extends NavigatorObserver {
   void hideCurrentMessages() {
-    GlobalConstants.scaffoldMessengerKey.currentState!
+    final ScaffoldMessengerState? messenger =
+        GlobalConstants.scaffoldMessengerKey.currentState;
+    if (messenger == null) return;
+
+    messenger
       ..hideCurrentSnackBar()
       ..hideCurrentMaterialBanner();
   }

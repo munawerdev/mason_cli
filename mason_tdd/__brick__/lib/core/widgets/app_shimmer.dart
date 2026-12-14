@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shimmer/shimmer.dart';
 
 // Assuming your extensions file has theme extension
-// import '/core/utils/extensions.dart';
+// import '/core/extensions/build_context_extensions.dart';
 
 /// A comprehensive shimmer utility for consistent loading placeholders
 class AppShimmer {

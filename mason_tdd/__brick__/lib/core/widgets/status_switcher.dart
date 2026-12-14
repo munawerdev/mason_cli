@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '/config/response/api_response.dart';
 import '/config/response/status.dart';
 import '/core/utils/error_display_helper.dart';
-import '/core/utils/extensions.dart';
+import '/core/extensions/build_context_extensions.dart';
 import '/core/widgets/app_button.dart';
 import '/domain/failures/network/network_failure.dart';
 
