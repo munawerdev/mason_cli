@@ -399,8 +399,11 @@ import 'features/${originalName.snakeCase}/${originalName.snakeCase}_initial_par
     final lineStart = fileContent.lastIndexOf('\n', listEnd) + 1;
     final routeEntry = '''      GoRoute(
         path: AppRoutes.$routeName,
-        builder: (context, state) => ${name}Page(
-          cubit: getIt(param1: state.extra as ${name}InitialParams),
+        builder: (context, state) => _StableRouteHost(
+          key: state.pageKey,
+          createPage: () => ${name}Page(
+            cubit: getIt(param1: state.extra as ${name}InitialParams),
+          ),
         ),
       ),
 ''';
@@ -410,6 +413,34 @@ import 'features/${originalName.snakeCase}/${originalName.snakeCase}_initial_par
         '${fileContent.substring(lineStart)}';
 
     file.writeAsStringSync(updatedContent);
+
+    // Older app routers may not have received the stable host from the base brick.
+    if (!updatedContent.contains('class _StableRouteHost extends StatefulWidget')) {
+      file.writeAsStringSync('''$updatedContent
+
+class _StableRouteHost extends StatefulWidget {
+  const _StableRouteHost({super.key, required this.createPage});
+
+  final Widget Function() createPage;
+
+  @override
+  State<_StableRouteHost> createState() => _StableRouteHostState();
+}
+
+class _StableRouteHostState extends State<_StableRouteHost> {
+  late final Widget _page;
+
+  @override
+  void initState() {
+    super.initState();
+    _page = widget.createPage();
+  }
+
+  @override
+  Widget build(BuildContext context) => _page;
+}
+''');
+    }
   }
 
   addRouteToAppRoutes();
