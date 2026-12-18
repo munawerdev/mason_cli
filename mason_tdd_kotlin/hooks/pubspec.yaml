@@ -1,0 +1,5 @@
+name: compose_brick_hooks
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+dependencies:
+  mason: ^0.1.0

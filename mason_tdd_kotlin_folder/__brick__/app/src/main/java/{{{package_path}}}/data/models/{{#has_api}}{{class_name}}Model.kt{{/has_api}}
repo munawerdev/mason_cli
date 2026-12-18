@@ -1,0 +1,6 @@
+package {{package_name}}.data.models
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class {{class_name}}Model(val message: String = "")

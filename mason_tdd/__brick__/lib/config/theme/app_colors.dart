@@ -40,6 +40,7 @@ class AppColors {
   // Color Scheme
   static ColorScheme lightColorScheme = ColorScheme.fromSeed(
     seedColor: primary,
+    dynamicSchemeVariant: DynamicSchemeVariant.expressive,
     primary: primary,
     // onPrimary: onPrimary,
     // primaryContainer: primaryVariant,
@@ -74,6 +75,7 @@ class AppColors {
   static ColorScheme darkColorScheme = ColorScheme.fromSeed(
     primary: primary,
     seedColor: primary,
+    dynamicSchemeVariant: DynamicSchemeVariant.expressive,
     brightness: Brightness.dark,
   );
 }

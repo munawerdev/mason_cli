@@ -90,6 +90,9 @@ Future<void> run(HookContext context) async {
   context.logger.info('🔧 Adding dependencies...');
 
   await _addPackages(missingDeps);
+  if (!isPackageInPubspec('material_ui')) {
+    await _addPackages(['material_ui:^1.14.0']);
+  }
   // await _addPackages(missingDevDeps, dev: true);
 
   // Run flutter pub get once after all dependencies are added

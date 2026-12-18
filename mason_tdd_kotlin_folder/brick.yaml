@@ -1,0 +1,22 @@
+name: mason_tdd_kotlin_folder
+description: Jetpack Compose feature generator
+version: 0.1.0
+environment:
+  mason: ^0.1.0
+vars:
+  name:
+    type: string
+    default: Hello
+    description: Feature name
+    prompt: What is the feature name?
+  api:
+    type: enum
+    values: [get, post, none]
+    default: none
+    description: API example to generate
+    prompt: Which API example should be generated?
+  package:
+    type: string
+    default: auto
+    description: Kotlin package (auto detects app namespace)
+    prompt: What is the Kotlin package? Use auto to detect it.

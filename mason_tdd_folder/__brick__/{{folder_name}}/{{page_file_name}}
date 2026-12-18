@@ -30,6 +30,12 @@ class _{{class_name}}State extends State<{{class_name}}Page> {
 @override
 Widget build(BuildContext context) {
 return Scaffold(
+  appBar: AppBar(
+    title: Text(
+      '{{class_name}}',
+      style: Theme.of(context).textTheme.titleLargeEmphasized,
+    ),
+  ),
   {{#isGet}}
       body: RefreshIndicator.adaptive(
         onRefresh: cubit.{{folder_name_camelCase}},

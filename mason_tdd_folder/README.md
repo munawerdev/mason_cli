@@ -46,3 +46,11 @@ The generated page and API code are starter examples; adapt them to your app and
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Material 3 Expressive
+
+The Flutter scaffold uses the official `material_ui` package (1.14.0 or compatible) and Flutter 3.47 or later. The scaffold hook adds the package when it is missing. If your project already declares it, ensure the version is compatible.
+
+The light and dark themes opt supported buttons into `StyleVariant.material3Expressive`, use an expressive seed color scheme, and provide the 2025 typography scale. Generated feature pages use emphasized title typography and inherit the scaffold's component themes.
+
+Flutter exposes Expressive through component-level variants. The package describes the variant as under development, so its appearance can evolve across releases.

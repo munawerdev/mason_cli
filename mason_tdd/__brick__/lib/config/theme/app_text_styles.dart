@@ -47,19 +47,42 @@ class AppTextStyles {
   /// Get the complete TextTheme
   static TextTheme get textTheme => TextTheme(
     displayLarge: displayLarge,
+    displayLargeEmphasized: displayLarge.copyWith(fontWeight: FontWeight.w500),
     displayMedium: displayMedium,
+    displayMediumEmphasized: displayMedium.copyWith(
+      fontWeight: FontWeight.w500,
+    ),
     displaySmall: displaySmall,
+    displaySmallEmphasized: displaySmall.copyWith(fontWeight: FontWeight.w500),
     headlineLarge: headlineLarge,
+    headlineLargeEmphasized: headlineLarge.copyWith(
+      fontWeight: FontWeight.w500,
+    ),
     headlineMedium: headlineMedium,
+    headlineMediumEmphasized: headlineMedium.copyWith(
+      fontWeight: FontWeight.w500,
+    ),
     headlineSmall: headlineSmall,
+    headlineSmallEmphasized: headlineSmall.copyWith(
+      fontWeight: FontWeight.w500,
+    ),
     titleLarge: titleLarge,
+    titleLargeEmphasized: titleLarge.copyWith(fontWeight: FontWeight.w700),
     titleMedium: titleMedium,
+    titleMediumEmphasized: titleMedium.copyWith(fontWeight: FontWeight.w700),
     titleSmall: titleSmall,
+    titleSmallEmphasized: titleSmall.copyWith(fontWeight: FontWeight.w700),
     bodyLarge: bodyLarge,
+    bodyLargeEmphasized: bodyLarge.copyWith(fontWeight: FontWeight.w500),
     bodyMedium: bodyMedium,
+    bodyMediumEmphasized: bodyMedium.copyWith(fontWeight: FontWeight.w500),
     bodySmall: bodySmall,
+    bodySmallEmphasized: bodySmall.copyWith(fontWeight: FontWeight.w500),
     labelLarge: labelLarge,
+    labelLargeEmphasized: labelLarge.copyWith(fontWeight: FontWeight.w700),
     labelMedium: labelMedium,
+    labelMediumEmphasized: labelMedium.copyWith(fontWeight: FontWeight.w700),
     labelSmall: labelSmall,
+    labelSmallEmphasized: labelSmall.copyWith(fontWeight: FontWeight.w700),
   );
 }

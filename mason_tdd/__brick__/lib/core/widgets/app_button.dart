@@ -138,16 +138,11 @@ class AppButton extends StatelessWidget {
 
   Widget _buildElevated(BuildContext context, ThemeData theme) {
     return ElevatedButton(
-      style: theme.elevatedButtonTheme.style?.copyWith(
-        backgroundColor: backgroundColor != null
-            ? WidgetStateProperty.all(backgroundColor)
-            : null,
-        foregroundColor: foregroundColor != null
-            ? WidgetStateProperty.all(foregroundColor)
-            : null,
-        elevation: elevation != null
-            ? WidgetStateProperty.all(elevation)
-            : null,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+        elevation: elevation,
+        textStyle: textStyle,
       ),
       onPressed: _isDisabled ? null : onPressed,
       onLongPress: _isDisabled ? null : onLongPress,
@@ -157,18 +152,15 @@ class AppButton extends StatelessWidget {
 
   Widget _buildOutlined(BuildContext context, ThemeData theme) {
     return OutlinedButton(
-      style: theme.outlinedButtonTheme.style?.copyWith(
-        foregroundColor: foregroundColor != null
-            ? WidgetStateProperty.all(foregroundColor)
-            : null,
+      style: OutlinedButton.styleFrom(
+        foregroundColor: foregroundColor,
         side: borderColor != null || borderWidth != null
-            ? WidgetStateProperty.all(
-                BorderSide(
-                  color: borderColor ?? theme.colorScheme.primary,
-                  width: borderWidth ?? 1.0,
-                ),
+            ? BorderSide(
+                color: borderColor ?? theme.colorScheme.primary,
+                width: borderWidth ?? 1.0,
               )
             : null,
+        textStyle: textStyle,
       ),
       onPressed: _isDisabled ? null : onPressed,
       onLongPress: _isDisabled ? null : onLongPress,
@@ -178,10 +170,9 @@ class AppButton extends StatelessWidget {
 
   Widget _buildText(BuildContext context, ThemeData theme) {
     return TextButton(
-      style: theme.textButtonTheme.style?.copyWith(
-        foregroundColor: foregroundColor != null
-            ? WidgetStateProperty.all(foregroundColor)
-            : null,
+      style: TextButton.styleFrom(
+        foregroundColor: foregroundColor,
+        textStyle: textStyle,
       ),
       onPressed: _isDisabled ? null : onPressed,
       onLongPress: _isDisabled ? null : onLongPress,
