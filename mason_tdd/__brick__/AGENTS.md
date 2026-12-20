@@ -1,5 +1,14 @@
 # Agent guide for this Flutter app
 
+## Android CLI workflow
+
+- Use the `android-cli` skill when working with Android emulators, device inspection, or Android platform integration.
+- For Flutter UI and Dart changes, use the Flutter toolchain. Use `flutter devices` to select a target and `flutter run -d <device-id>` for an interactive debug session. Press `r` for hot reload when supported.
+- When Android device inspection is useful, use `android emulator list` and `android emulator start <avd-name>` to manage emulators. Use `android layout --pretty` to inspect visible elements and `android screen capture -o <path>.png` to review the screen. Select a device with `--device=<serial>` when multiple devices are connected.
+- Review screenshots visually after capture. Use the layout tree to locate controls, and check focus before entering text.
+- Use `android docs search "<topic>"` for official Android guidance when working on Android platform integration. Compose preview rendering applies to native Compose code; use Flutter tooling for Flutter widget previews and iteration.
+- If Android CLI is unavailable, continue with Flutter tooling and report the limitation if device inspection was needed.
+
 This file is part of the `mason_tdd` scaffold and is copied into the generated project's `lib/` directory. Use the project root as the base for paths below.
 
 ## Architecture map
