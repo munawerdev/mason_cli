@@ -175,9 +175,42 @@ import 'features/${originalName.snakeCase}/${originalName.snakeCase}_initial_par
   // String destinationDirector7 = 'lib/data/datasources';
   // moveFileToDirectory(sourcePath7, destinationDirector7);
 
-  String sourcePath8 = '${originalName.snakeCase}_model.dart';
+  String sourcePath8 = '${originalName.snakeCase}_model';
   String destinationDirector8 = 'lib/data/models';
-  moveFileToFile(sourcePath8, destinationDirector8);
+  if (isGet || isPost) {
+    moveFileToDirectory(sourcePath8, destinationDirector8);
+  }
+
+  if (isGet || isPost) {
+    final pubspec = File('pubspec.yaml');
+    final hasBuildRunner = pubspec.existsSync() &&
+        pubspec.readAsLinesSync().any(
+              (line) => line.trim().startsWith('build_runner:'),
+            );
+    if (hasBuildRunner) {
+      try {
+        final result = await Process.run(
+          'dart',
+          ['run', 'build_runner', 'build', '--delete-conflicting-outputs'],
+          runInShell: true,
+        );
+        if (result.exitCode != 0) {
+          context.logger.warn(
+            '⚠️ JSON generation failed. Run dart run build_runner build '
+            '--delete-conflicting-outputs after resolving the error: '
+            '${result.stderr}\n${result.stdout}',
+          );
+        }
+      } on ProcessException catch (error) {
+        context.logger.warn('⚠️ Could not run build_runner: $error');
+      }
+    } else {
+      context.logger.warn(
+        '⚠️ Add json_annotation, build_runner and json_serializable, then run '
+        'dart run build_runner build --delete-conflicting-outputs.',
+      );
+    }
+  }
 
   // Move test files
   // context.logger.info('🧪 Organizing test files...');

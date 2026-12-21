@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/core/feedback/app_feedback.dart';
 import '/config/network/app_url.dart';
-import '/data/models/auth/login_model.dart';
+import '/data/models/login_model/login_model.dart';
 import '/domain/repositories/network/network_base_api_service.dart';
 import '/domain/usecases/user/user_use_cases.dart';
 import '/features/{{folder_name}}/{{folder_name}}_initial_params.dart';

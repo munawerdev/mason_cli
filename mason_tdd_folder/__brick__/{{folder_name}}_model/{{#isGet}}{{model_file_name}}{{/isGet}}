@@ -1,0 +1,13 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part '{{folder_name}}_model.g.dart';
+
+@JsonSerializable()
+class {{class_name}}Model {
+  {{class_name}}Model();
+
+  factory {{class_name}}Model.fromJson(Map<String, dynamic> json) =>
+      _${{class_name}}ModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _${{class_name}}ModelToJson(this);
+}

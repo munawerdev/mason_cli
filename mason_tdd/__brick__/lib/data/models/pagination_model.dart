@@ -1,3 +1,8 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'pagination_model.g.dart';
+
+@JsonSerializable()
 class Pagination {
   Pagination({
     required this.page,
@@ -7,21 +12,21 @@ class Pagination {
     required this.totalPages,
   });
 
-  factory Pagination.fromJson(Map<String, dynamic> json) {
-    return Pagination(
-      page: json['page'] as int ?? 0,
-      limit: json['limit'] as int ?? 0,
-      currentRecords: json['currentRecords'] as int ?? 0,
-      totalRecords: json['totalRecords'] as int ?? 0,
-      totalPages: json['totalPages'] as int ?? 0,
-    );
-  }
+  factory Pagination.fromJson(Map<String, dynamic> json) =>
+      _$PaginationFromJson(json);
 
+  @JsonKey(defaultValue: 0)
   final int page;
+  @JsonKey(defaultValue: 0)
   final int limit;
+  @JsonKey(defaultValue: 0)
   final int currentRecords;
+  @JsonKey(defaultValue: 0)
   final int totalRecords;
+  @JsonKey(defaultValue: 0)
   final int totalPages;
+
+  Map<String, dynamic> toJson() => _$PaginationToJson(this);
 
   Pagination copyWith({
     int? page,

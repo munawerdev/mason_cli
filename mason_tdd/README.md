@@ -49,6 +49,31 @@ mason make mason_tdd --name Dashboard --dio none
 
 After generation, the hook adds the required packages, runs `flutter pub get`, creates a `.env` file if needed, and adds Android Internet permission when the Android manifest is present. Review the generated project and fill in your API configuration before running it.
 
+## JSON serialization
+
+The scaffold adds `json_annotation` as a dependency, and
+`build_runner` and `json_serializable` as development dependencies. Models use
+`@JsonSerializable()`, `fromJson`, and `toJson`.
+
+After editing model fields, regenerate the companion `.g.dart` files:
+
+```sh
+dart run build_runner build --delete-conflicting-outputs
+```
+
+To regenerate automatically as you save changes, run
+
+```sh
+dart run build_runner watch --delete-conflicting-outputs
+```
+
+Run either command from the Flutter project root. Press `Ctrl+C` to stop
+watch mode.
+
+For a starting point from sample JSON, use [Quicktype](https://app.quicktype.io)
+and select Dart. Adapt the generated classes to the scaffold's
+`@JsonSerializable()` pattern, then run build_runner.
+
 ## What it generates
 
 The scaffold organizes code under `lib/`:

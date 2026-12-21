@@ -21,8 +21,6 @@ Future<void> run(HookContext context) async {
     return;
   }
 
-  final lines = pubspec.readAsLinesSync();
-
   // Runs an external command, returning whether it succeeded.
   Future<bool> _runCommand(
     String exe,
@@ -52,7 +50,9 @@ Future<void> run(HookContext context) async {
 
   // Function to check if a package is already declared in pubspec.yaml
   bool isPackageInPubspec(String package) {
-    return lines.any((line) => line.trim().startsWith('$package:'));
+    return pubspec.readAsLinesSync().any(
+          (line) => line.trim().startsWith('$package:'),
+        );
   }
 
   final dependencies = [
@@ -65,6 +65,7 @@ Future<void> run(HookContext context) async {
     'fpdart',
     'shimmer',
     'cached_network_image',
+    'json_annotation',
     // 'flutter_dotenv',
     // 'logger',
     // 'image_picker',
@@ -78,14 +79,12 @@ Future<void> run(HookContext context) async {
     'go_router'
   ];
 
-  // final devDependencies = [
-  //   'device_preview',
-  // ];
+  final devDependencies = ['build_runner', 'json_serializable'];
 
   final missingDeps =
       dependencies.where((p) => !isPackageInPubspec(p)).toList();
-  // final missingDevDeps =
-  //     devDependencies.where((p) => !isPackageInPubspec(p)).toList();
+  final missingDevDeps =
+      devDependencies.where((p) => !isPackageInPubspec(p)).toList();
 
   context.logger.info('🔧 Adding dependencies...');
 
@@ -93,7 +92,7 @@ Future<void> run(HookContext context) async {
   if (!isPackageInPubspec('material_ui')) {
     await _addPackages(['material_ui:^1.14.0']);
   }
-  // await _addPackages(missingDevDeps, dev: true);
+  await _addPackages(missingDevDeps, dev: true);
 
   // Run flutter pub get once after all dependencies are added
   if (!await _runCommand('flutter', ['pub', 'get'])) {

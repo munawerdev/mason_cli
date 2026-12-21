@@ -31,6 +31,34 @@ lib/
 
 Keep feature-specific behavior inside its feature. Promote code to `core/` only when it is genuinely reused across features; keep app setup in `config/`.
 
+## JSON code generation
+
+Models use `json_serializable` to generate `fromJson` and `toJson` code in
+the companion `.g.dart` file. Run the commands from the project root.
+
+For a single build, run
+
+```sh
+dart run build_runner build --delete-conflicting-outputs
+```
+
+During development, run watch mode to regenerate files when models change
+and are saved.
+
+```sh
+dart run build_runner watch --delete-conflicting-outputs
+```
+
+Leave the watch command running in a terminal. Press `Ctrl+C` to stop it.
+
+### Generate models from JSON
+
+Use [Quicktype](https://app.quicktype.io) to turn a sample JSON response into
+Dart model classes. Select Dart, review the generated types and nullability,
+then adapt the classes to use `@JsonSerializable()` and the matching
+`part` and serialization methods. Run build_runner to generate the `.g.dart`
+files.
+
 ## Next steps
 
 1. Review the generated code and update the app configuration for your project.

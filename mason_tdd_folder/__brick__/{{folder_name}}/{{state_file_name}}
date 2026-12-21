@@ -1,5 +1,5 @@
 {{#isGet}}
-import '/data/models/{{folder_name}}_model.dart';
+import '/data/models/{{folder_name}}_model/{{folder_name}}_model.dart';
 import '{{folder_name}}_initial_params.dart';
 import '/config/response/api_response.dart';
 

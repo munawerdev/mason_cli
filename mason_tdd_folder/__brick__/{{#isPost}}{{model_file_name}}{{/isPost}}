@@ -1,5 +1,0 @@
-
-class {{class_name}}Model {
-  {{class_name}}Model();
-  Map<String, dynamic> toJson() => {};
-}
