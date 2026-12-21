@@ -1,46 +1,48 @@
 package {{package_name}}.presentation
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dagger.hilt.android.lifecycle.HiltViewModel
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
 import {{package_name}}.core.navigation.AppNavigator
+import {{package_name}}.core.navigation.LocalAppNavigator
+import {{package_name}}.presentation.{{feature_slug}}.{{class_name}}NavKey
 import {{package_name}}.presentation.{{feature_slug}}.{{class_name}}Route
-import javax.inject.Inject
-import kotlinx.coroutines.flow.collect
-
-@HiltViewModel
-class RootViewModel @Inject constructor(val navigator: AppNavigator) : ViewModel()
+// mason: route imports
 
 @Composable
-fun AppRoot(viewModel: RootViewModel = hiltViewModel()) {
-    val routes by viewModel.navigator.routes.collectAsStateWithLifecycle()
-    BackHandler(enabled = routes.size > 1) { viewModel.navigator.goBack() }
+fun AppRoot() {
+    val backStack = rememberNavBackStack({{class_name}}NavKey)
+    val navigator = remember(backStack) { AppNavigator(backStack) }
     val snackbar = remember { SnackbarHostState() }
-    LaunchedEffect(viewModel) {
-        viewModel.navigator.messages.collect { snackbar.showSnackbar(it) }
+    LaunchedEffect(navigator) {
+        navigator.messages.collect { snackbar.showSnackbar(it) }
     }
-    Scaffold(snackbarHost = { SnackbarHost(snackbar) }) { padding ->
-        androidx.compose.foundation.layout.Box(
-            modifier = androidx.compose.ui.Modifier.padding(padding),
-        ) {
-            key(routes.last()) {
-                when (routes.last()) {
-                    "{{feature_slug}}" -> {{class_name}}Route()
+    CompositionLocalProvider(LocalAppNavigator provides navigator) {
+        Scaffold(snackbarHost = { SnackbarHost(snackbar) }) { padding ->
+            NavDisplay(
+                backStack = backStack,
+                onBack = navigator::goBack,
+                modifier = Modifier.padding(padding),
+                entryDecorators = listOf(
+                    rememberSaveableStateHolderNavEntryDecorator(),
+                    rememberViewModelStoreNavEntryDecorator(),
+                ),
+                entryProvider = entryProvider {
+                    entry<{{class_name}}NavKey> { {{class_name}}Route() }
                     // mason: routes
-                    else -> Unit
-                }
-            }
+                },
+            )
         }
     }
 }

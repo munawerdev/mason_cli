@@ -24,9 +24,14 @@ void run(HookContext context) {
     file.writeAsStringSync(content.replaceFirst(marker, '$entry\n$marker'));
   }
 
-  insertBefore('presentation/AppRoot.kt', '                    // mason: routes',
-      '                    "$slug" -> ${pkg}.presentation.$slug.${name}Route()',
-      '"$slug" ->');
+  final appRoot = File('$root/presentation/AppRoot.kt');
+  if (!appRoot.existsSync() || !appRoot.readAsStringSync().contains('NavDisplay(')) {
+    context.logger.warn('Navigation 3 AppRoot missing. Register ${name}NavKey and ${name}Route manually.');
+  } else {
+    insertBefore('presentation/AppRoot.kt', '                    // mason: routes',
+        '                    entry<${pkg}.presentation.$slug.${name}NavKey> { ${pkg}.presentation.$slug.${name}Route() }',
+        'entry<${pkg}.presentation.$slug.${name}NavKey>');
+  }
   if (api) {
     addInternetPermission(File('app/src/main/AndroidManifest.xml'));
     insertBefore('core/utils/AppUrl.kt', '    // mason: endpoints',

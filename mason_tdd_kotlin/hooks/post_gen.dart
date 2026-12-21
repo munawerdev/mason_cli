@@ -2,8 +2,10 @@ import 'dart:io';
 import 'package:mason/mason.dart';
 
 void run(HookContext context) {
-  addAndroidCliGuide();
+  initializeGit(context);
+  ensureAgentGuide();
   configureGradle(context);
+  configureNavigation3(context);
   final pkg = context.vars['package_name'] as String;
   final manifest = File('app/src/main/AndroidManifest.xml');
   if (!manifest.existsSync()) {
@@ -28,12 +30,85 @@ void run(HookContext context) {
   manifest.writeAsStringSync(content.replaceRange(application.start, application.end, updated));
 }
 
+// Initialize only when the Android project is outside an existing worktree.
+void initializeGit(HookContext context) {
+  if (!File('app/build.gradle.kts').existsSync() &&
+      !File('app/build.gradle').existsSync()) return;
+  if (Directory('.git').existsSync() || File('.git').existsSync()) return;
+  try {
+    final existing = Process.runSync('git', ['rev-parse', '--is-inside-work-tree']);
+    if (existing.exitCode == 0 && existing.stdout.toString().trim() == 'true') {
+      context.logger.info('Git worktree already exists.');
+      return;
+    }
+    final result = Process.runSync('git', ['init']);
+    if (result.exitCode != 0) {
+      context.logger.warn('Git initialization failed: ${result.stderr}');
+      return;
+    }
+    context.logger.info('Initialized Git repository.');
+    final ignore = File('.gitignore');
+    if (!ignore.existsSync()) {
+      ignore.writeAsStringSync('''.gradle/
+.idea/
+**/build/
+*.iml
+local.properties
+''');
+    }
+  } on ProcessException catch (error) {
+    context.logger.warn('Git initialization unavailable: $error');
+  }
+}
+
+// Add the libraries required by the generated Navigation 3 host.
+void configureNavigation3(HookContext context) {
+  final app = File('app/build.gradle.kts');
+  if (!app.existsSync()) {
+    context.logger.warn('Add Navigation 3 and its ViewModel integration to the app module manually.');
+    return;
+  }
+  var content = app.readAsStringSync();
+  final plugins = RegExp(r'plugins\s*\{([^}]*)\}', dotAll: true).firstMatch(content);
+  final dependencies = RegExp(r'dependencies\s*\{').firstMatch(content);
+  if (plugins == null || dependencies == null) {
+    context.logger.warn('Add Navigation 3 dependencies to the app module manually.');
+    return;
+  }
+  if (!plugins.group(1)!.toLowerCase().contains('serialization')) {
+    final catalog = File('gradle/libs.versions.toml');
+    final kotlin = catalog.existsSync()
+        ? RegExp(r'^kotlin\s*=\s*"([^"]+)"', multiLine: true)
+            .firstMatch(catalog.readAsStringSync())?.group(1)
+        : null;
+    if (kotlin == null) {
+      context.logger.warn('Configure the Kotlin serialization plugin before building Navigation 3.');
+    } else {
+      content = content.replaceFirst(plugins.group(0)!,
+          'plugins {\n    id("org.jetbrains.kotlin.plugin.serialization") version "$kotlin"\n${plugins.group(1)!}}');
+    }
+  }
+  final libraries = <String, String>{
+    'androidx.navigation3:navigation3-runtime': '1.2.2',
+    'androidx.navigation3:navigation3-ui': '1.2.2',
+    'androidx.lifecycle:lifecycle-viewmodel-navigation3': '2.11.1',
+    'androidx.hilt:hilt-lifecycle-viewmodel-compose': '1.3.0',
+  };
+  final additions = libraries.entries
+      .where((entry) => !content.contains(entry.key))
+      .map((entry) => '    implementation("${entry.key}:${entry.value}")')
+      .join('\n');
+  if (additions.isNotEmpty) {
+    content = content.replaceFirst(RegExp(r'dependencies\s*\{'), 'dependencies {\n$additions');
+  }
+  app.writeAsStringSync(content);
+}
+
 // Preserve project instructions when the brick is applied to an existing app.
-void addAndroidCliGuide() {
+void ensureAgentGuide() {
   final guide = File('AGENTS.md');
   const heading = '## Android CLI workflow';
   final existing = guide.existsSync() ? guide.readAsStringSync() : '';
-  if (existing.contains(heading)) return;
   const instructions = '''## Android CLI workflow
 
 - Use the `android-cli` skill for Compose previews, Android device workflows, and official Android documentation.
@@ -44,11 +119,17 @@ void addAndroidCliGuide() {
 - Use `android docs search "<topic>"` for official Android guidance. Use the Gradle wrapper for project builds and unit tests when appropriate.
 - If Android CLI is unavailable, continue with the project's Gradle and Android tooling and report the limitation if device inspection was needed.
 ''';
-  if (existing.isEmpty) {
-    guide.writeAsStringSync('# Agent guide for this Android app\n\n$instructions');
-  } else {
-    guide.writeAsStringSync('${existing.trimRight()}\n\n$instructions');
-  }
+  const navigationHeading = '## Navigation 3';
+  const navigation = '''## Navigation 3
+
+- Use the `navigation-3` skill when changing navigation.
+- Define serializable `NavKey` destinations in their feature folders and register entries in `presentation/AppRoot.kt`.
+- Use `LocalAppNavigator` for navigation from composable event callbacks. Keep ViewModels scoped to navigation entries.
+''';
+  var content = existing.isEmpty ? '# Agent guide for this Android app' : existing.trimRight();
+  if (!content.contains(heading)) content = '$content\n\n$instructions';
+  if (!content.contains(navigationHeading)) content = '$content\n\n$navigation';
+  if (content != existing) guide.writeAsStringSync(content);
 }
 
 // Configure the standard Kotlin DSL app generated by Android Studio.
@@ -99,7 +180,6 @@ void configureGradle(HookContext context) {
     implementation("com.google.dagger:hilt-android:2.61")
     ksp("com.google.dagger:hilt-android-compiler:2.61")
     ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:$kotlin")
-    implementation("androidx.hilt:hilt-navigation-compose:1.4.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")

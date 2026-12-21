@@ -17,7 +17,6 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class {{class_name}}ViewModel @Inject constructor(
-    val navigator: {{class_name}}Navigator,
 {{#has_api}}    private val network: NetworkBaseApiService,
 {{/has_api}}{{#is_post}}    private val json: Json,
 {{/is_post}}) : ViewModel() {

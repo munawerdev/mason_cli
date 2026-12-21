@@ -1,14 +1,14 @@
 package {{package_name}}.presentation.{{feature_slug}}
 
+import androidx.navigation3.runtime.NavKey
 import {{package_name}}.core.navigation.AppNavigator
-import javax.inject.Inject
+import kotlinx.serialization.Serializable
 
-class {{class_name}}Navigator @Inject constructor(private val navigator: AppNavigator) {
-    fun open() = navigator.open(ROUTE)
+@Serializable
+data object {{class_name}}NavKey : NavKey
+
+class {{class_name}}Navigator(private val navigator: AppNavigator) {
+    fun open() = navigator.open({{class_name}}NavKey)
     fun goBack() = navigator.goBack()
     fun showMessage(message: String) = navigator.showMessage(message)
-
-    companion object {
-        const val ROUTE = "{{feature_slug}}"
-    }
 }

@@ -6,7 +6,7 @@ Adds a Kotlin and Jetpack Compose architecture scaffold to an existing single-mo
 
 - Mason CLI and Dart SDK
 - An Android Compose project with an `app` module and a Kotlin version in `gradle/libs.versions.toml`
-- A version catalog or equivalent Gradle dependencies for Compose Material 3, Activity Compose, Lifecycle ViewModel and Runtime Compose, Hilt Android and its compiler, Hilt Navigation Compose, Kotlin coroutines, Kotlin serialization JSON, Arrow Core, OkHttp, and JUnit 4 for local tests
+- A version catalog or equivalent Gradle dependencies for Compose Material 3, Activity Compose, Lifecycle ViewModel and Runtime Compose, Hilt Android and its compiler, Navigation 3, Hilt lifecycle ViewModel Compose, Kotlin coroutines, Kotlin serialization JSON, Arrow Core, OkHttp, and JUnit 4 for local tests
 
 The app's `app/build.gradle.kts` or `app/build.gradle` should declare a literal `namespace` for automatic package detection. Use `--package` when the namespace is provided indirectly.
 
@@ -30,9 +30,21 @@ mason make mason_tdd_kotlin --name Hello --api get --package auto
 | `api` | `get`, `post`, `none` | `none` |
 | `package` | Kotlin package or `auto` | `auto` |
 
-The scaffold generates the first feature and its route, a Compose root and Material 3 Expressive theme, Hilt modules, navigation, response types, networking, and a local state test. Source files go under `app/src/main/java/<package>/` and tests under `app/src/test/java/<package>/`.
+The scaffold generates the first feature and its route, a Compose root and Material 3 Expressive theme, Hilt modules, Navigation 3, response types, networking, and a local state test. Source files go under `app/src/main/java/<package>/` and tests under `app/src/test/java/<package>/`.
+
+## Navigation 3
+
+The root uses `rememberNavBackStack`, `NavDisplay`, and entry decorators for saved state and Hilt ViewModels. Each feature defines a serializable `NavKey` and a navigator. Composables can read `LocalAppNavigator.current` and call `open(FeatureNavKey)` from an event callback.
+
+The hook adds Navigation 3, Lifecycle ViewModel Navigation 3, and Hilt lifecycle ViewModel Compose dependencies to standard Kotlin DSL apps. It also adds the Kotlin serialization plugin when needed. For other Gradle layouts, configure these manually. Existing navigation code needs to be migrated to the generated host.
+
+Use `mason_tdd_kotlin_folder` to register additional features in the root.
 
 ## Project setup
+
+The post-generation hook checks for an existing Git worktree and runs `git init` if the Android project has none. For a newly initialized repository it creates a basic `.gitignore` when one is missing. It leaves staging and commits to you.
+
+The hook also checks the project root for `AGENTS.md`. It creates the guide if missing and adds the Android CLI and Navigation 3 sections when they are absent. Existing instructions are retained.
 
 The brick generates `MainActivity.kt` and `MasonApplication.kt`. The post-generation hook adds the application class to the manifest when no application class is already declared. Ensure the launcher activity points to the generated `MainActivity`. Existing application declarations are preserved and require manual integration with Hilt.
 
@@ -69,7 +81,10 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.hilt.android)
-    implementation(libs.androidx.hilt.navigation.compose)
+    implementation("androidx.hilt:hilt-lifecycle-viewmodel-compose:1.3.0")
+    implementation("androidx.navigation3:navigation3-runtime:1.2.2")
+    implementation("androidx.navigation3:navigation3-ui:1.2.2")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-navigation3:2.11.1")
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.arrow.core)
     implementation(libs.okhttp)
